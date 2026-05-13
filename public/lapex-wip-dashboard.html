@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAPEX — Work in progress</title>
+  <meta name="description" content="LAPEX board work in progress snapshot for sharing and presentations." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --text: #e8eef7;
+      --muted: #8b9cb3;
+      --accent: #7c3aed;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124, 58, 237, 0.25), transparent),
+                  radial-gradient(900px 500px at 90% 0%, rgba(34, 211, 238, 0.12), transparent),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .subtitle a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+    .subtitle a:hover { text-decoration: underline; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button, .chip {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.875rem;
+    }
+
+    button:hover, .chip:hover {
+      background: var(--surface2);
+    }
+
+    button.active {
+      border-color: rgba(124, 58, 237, 0.6);
+      background: rgba(124, 58, 237, 0.2);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .stat .n {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .stat .l {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .chip input { accent-color: var(--accent); }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      background: var(--surface2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .key a {
+      color: var(--accent2);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .key a:hover { text-decoration: underline; }
+
+    .summary { max-width: 42rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.task { border-color: rgba(52, 211, 153, 0.35); color: var(--ok); }
+    .badge.epic { border-color: rgba(124, 58, 237, 0.45); color: #c4b5fd; }
+    .badge.sub { border-color: rgba(251, 191, 36, 0.35); color: #fcd34d; }
+    .badge.disc { border-color: rgba(34, 211, 238, 0.35); color: var(--accent2); }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .toolbar, .filters, footer .no-print { display: none !important; }
+      .stat, table { border-color: #ddd; }
+      .stat .n { color: #111; }
+      thead th { background: #f3f4f6; color: #444; }
+      tbody td { border-color: #eee; }
+      .key a { color: #0369a1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>LAPEX — Work in progress</h1>
+        <p class="subtitle">
+          Snapshot for sharing · Board:
+          <a href="https://nubank.atlassian.net/jira/software/c/projects/LAPEX/boards/26425" target="_blank" rel="noopener noreferrer">LAPEX #26425</a>
+        </p>
+      </div>
+      <div class="toolbar no-print">
+        <button type="button" id="btn-print" title="Print or save as PDF">Print / PDF</button>
+        <button type="button" id="btn-copy" title="Copy filtered table as TSV">Copy table</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <div class="filters no-print" id="filters">
+      <span class="chip"><label><input type="checkbox" id="only-tasks" /> Tasks only</label></span>
+      <span class="chip"><label><input type="checkbox" id="hide-epics" /> Hide epics</label></span>
+    </div>
+
+    <p class="meta" id="meta"></p>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Summary</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Assignee</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No issues match the current filters.</p>
+    </div>
+
+    <footer>
+      <p>
+        Data is embedded in this file for offline sharing. To refresh, re-export from Jira or replace the
+        <code>ISSUES</code> array in the script below. JQL reference:
+        <code>project = LAPEX AND statusCategory = "In Progress"</code>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    /** Embedded snapshot — replace this array to update the dashboard. */
+    const ISSUES = [
+      { key: "LAPEX-849", summary: "eywa: receive channel and sub_channel at BDC screen init and forward to grace-augustine", type: "Sub-task", status: "Review", assignee: "Heitor Vieira", priority: "Medium", updated: "2026-05-13" },
+      { key: "LAPEX-755", summary: "Smart Suggestions - Foundations for RecSys", type: "Epic", status: "In Progress", assignee: "Andre Formento", priority: "Medium", updated: "2026-05-12" },
+      { key: "LAPEX-764", summary: "Grace: Wire common-ingestion and emit one Kafka event per generated suggestion to Data Lake", type: "Sub-task", status: "Review", assignee: "Andre Formento", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-647", summary: "Create dataset for Smart Suggestions: generation and click events", type: "Task", status: "In Progress", assignee: "Andre Formento", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-800", summary: "Define when the survey will be displayed to customers", type: "Discovery", status: "Discovery", assignee: "Julia Moura", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-718", summary: "Tech Discovery related to Customer satisfaction (CSAT + SES)", type: "Discovery", status: "Discovery", assignee: "Italo Otaviano", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-489", summary: "PB Hub V1 - Customer Rollout Readiness", type: "Epic", status: "In Progress", assignee: "Guilherme Rojas", priority: "High", updated: "2026-05-11" },
+      { key: "LAPEX-839", summary: "Case Management tab should be visible when customers have closed cases within the last 10 days.", type: "Task", status: "In Progress", assignee: "Gabriel Nascimento", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-837", summary: "Remove intro screen from hub", type: "Task", status: "Review", assignee: "Gabriel Nascimento", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-831", summary: "Include c10n metrics tracking into HUB V1 monitoring (tnps, ssr, etc)", type: "Task", status: "Discovery", assignee: "Christian Lemos", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-691", summary: "Change the service used to retrieve the customer's preferred name.", type: "Task", status: "In Progress", assignee: "Gabriel Nascimento", priority: "Low", updated: "2026-05-11" },
+      { key: "LAPEX-830", summary: "Update V1 cockpit according to decisions from May 4th Meeting", type: "Task", status: "In Progress", assignee: "Christian Lemos", priority: "Medium", updated: "2026-05-11" },
+      { key: "LAPEX-842", summary: "Add \"financial-summary\" suggestions", type: "Task", status: "In Progress", assignee: "Andre Formento", priority: "Medium", updated: "2026-05-07" },
+      { key: "LAPEX-840", summary: "Receive callback in resistor cases management list widget to emit opened cases", type: "Sub-task", status: "Review", assignee: "Gabriel Nascimento", priority: "Medium", updated: "2026-05-06" },
+      { key: "LAPEX-783", summary: "AIPB Hub Q2 Launch", type: "Epic", status: "In Progress", assignee: "—", priority: "Medium", updated: "2026-04-27" },
+      { key: "LAPEX-757", summary: "Smart Suggestions - Improvements on predefined list focused on released agents", type: "Epic", status: "In Progress", assignee: "—", priority: "Medium", updated: "2026-04-27" },
+      { key: "LAPEX-732", summary: "Case Management no Histórico", type: "Epic", status: "In Progress", assignee: "Heitor Vieira", priority: "Medium", updated: "2026-04-20" },
+      { key: "LAPEX-476", summary: "Adapt PBC to Content Framework", type: "Epic", status: "In Review", assignee: "Julia Moura", priority: "Medium", updated: "2026-03-30" },
+      { key: "LAPEX-236", summary: "Data Foundation", type: "Epic", status: "In Progress", assignee: "Julia Moura", priority: "Medium", updated: "2026-03-23" },
+      { key: "LAPEX-99", summary: "Private Banker Hub V1", type: "Epic", status: "In Progress", assignee: "Julia Moura", priority: "Medium", updated: "2026-01-06" },
+      { key: "LAPEX-153", summary: "Approve final proposal with leadership", type: "Sub-task", status: "In Progress", assignee: "Yuri Cruz", priority: "Medium", updated: "2025-10-06" },
+      { key: "LAPEX-196", summary: "Definition of the questions to be asked", type: "Sub-task", status: "In Progress", assignee: "Yuri Cruz", priority: "Medium", updated: "2025-09-29" }
+    ];
+
+    const JIRA_BASE = "https://nubank.atlassian.net/browse/";
+
+    function typeClass(t) {
+      if (t === "Task") return "task";
+      if (t === "Epic") return "epic";
+      if (t === "Sub-task") return "sub";
+      if (t === "Discovery") return "disc";
+      return "";
+    }
+
+    function applyFilters() {
+      const onlyTasks = document.getElementById("only-tasks").checked;
+      const hideEpics = document.getElementById("hide-epics").checked;
+      return ISSUES.filter((row) => {
+        if (onlyTasks && row.type !== "Task") return false;
+        if (hideEpics && row.type === "Epic") return false;
+        return true;
+      });
+    }
+
+    function countBy(rows, field) {
+      const m = {};
+      for (const r of rows) {
+        const k = r[field] || "—";
+        m[k] = (m[k] || 0) + 1;
+      }
+      return m;
+    }
+
+    function render() {
+      const rows = applyFilters();
+      const tbody = document.getElementById("tbody");
+      const empty = document.getElementById("empty");
+      tbody.innerHTML = "";
+
+      const byType = countBy(rows, "type");
+      const byStatus = countBy(rows, "status");
+
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><div class="n">${rows.length}</div><div class="l">Visible issues</div></div>
+        <div class="stat"><div class="n">${byType["Task"] || 0}</div><div class="l">Tasks</div></div>
+        <div class="stat"><div class="n">${byType["Epic"] || 0}</div><div class="l">Epics</div></div>
+        <div class="stat"><div class="n">${Object.keys(byStatus).length}</div><div class="l">Distinct statuses</div></div>
+      `;
+
+      document.getElementById("meta").textContent =
+        `Showing ${rows.length} of ${ISSUES.length} issues in this snapshot · Last updated field range in export: Sep 2025 – May 2026`;
+
+      if (!rows.length) {
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        const bc = typeClass(r.type);
+        tr.innerHTML = `
+          <td class="key"><a href="${JIRA_BASE}${encodeURIComponent(r.key)}" target="_blank" rel="noopener noreferrer">${r.key}</a></td>
+          <td class="summary">${escapeHtml(r.summary)}</td>
+          <td><span class="badge ${bc}">${escapeHtml(r.type)}</span></td>
+          <td>${escapeHtml(r.status)}</td>
+          <td>${escapeHtml(r.assignee)}</td>
+          <td>${escapeHtml(r.priority)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("only-tasks").addEventListener("change", render);
+    document.getElementById("hide-epics").addEventListener("change", render);
+
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const rows = applyFilters();
+      const header = ["Key", "Summary", "Type", "Status", "Assignee", "Priority", "Link"];
+      const lines = [header.join("\t")];
+      for (const r of rows) {
+        lines.push([
+          r.key,
+          r.summary.replace(/\t/g, " "),
+          r.type,
+          r.status,
+          r.assignee,
+          r.priority,
+          JIRA_BASE + r.key
+        ].join("\t"));
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const b = document.getElementById("btn-copy");
+        const t = b.textContent;
+        b.textContent = "Copied!";
+        setTimeout(() => { b.textContent = t; }, 1600);
+      } catch {
+        alert("Clipboard not available in this context.");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
