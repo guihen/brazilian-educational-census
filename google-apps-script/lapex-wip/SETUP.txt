@@ -1,0 +1,29 @@
+LAPEX WIP — Google Apps Script (Web App /exec)
+
+1) Create a new Apps Script project at script.google.com (or open an existing one).
+
+2) Add three files with the exact names used in this folder:
+   - appsscript.json   (Project Settings → "Show appsscript.json manifest" if hidden)
+   - Code.gs
+   - Dashboard.html
+
+3) Script properties (gear icon → Project Settings → Script Properties):
+   JIRA_EMAIL        = your Atlassian account email
+   JIRA_API_TOKEN    = API token from id.atlassian.com (Security → API tokens)
+
+   Optional:
+   JIRA_JQL          = override JQL (default: LAPEX + statusCategory In Progress)
+   JIRA_SITE         = default https://nubank.atlassian.net
+
+4) Deploy → New deployment → Type: Web app
+   Execute as: Me
+   Who has access: choose the same audience as your internal dashboards
+     (e.g. "Anyone within Nubank" mirrors Workspace URLs like
+      script.google.com/a/macros/nubank.com.br/.../exec)
+
+5) Authorize the project the first time it runs (UrlFetch to Jira).
+
+6) Open the Web app URL (ends in /exec). Share that link for presentations.
+
+Optional clasp: npm i -g @google/clasp && clasp login && clasp create --title "LAPEX WIP"
+then copy these files into the pulled folder and clasp push.

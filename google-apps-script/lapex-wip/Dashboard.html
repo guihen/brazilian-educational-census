@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top" />
+    <style>
+      :root {
+        --bg: #0f1419;
+        --surface: #1a2332;
+        --surface2: #243044;
+        --text: #e8eef7;
+        --muted: #8b9cb3;
+        --accent2: #22d3ee;
+        --ok: #34d399;
+        --border: rgba(255, 255, 255, 0.08);
+        --radius: 12px;
+        --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(124, 58, 237, 0.22),
+            transparent
+          ),
+          radial-gradient(
+            900px 500px at 90% 0%,
+            rgba(34, 211, 238, 0.1),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .subtitle a {
+        color: var(--accent2);
+        text-decoration: none;
+      }
+      .subtitle a:hover {
+        text-decoration: underline;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .btn {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.42rem 0.9rem;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn:hover {
+        background: var(--surface2);
+      }
+      .btn.primary {
+        border-color: rgba(34, 211, 238, 0.45);
+        background: rgba(34, 211, 238, 0.12);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.85rem 1rem;
+      }
+      .stat .n {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--accent2);
+      }
+      .stat .l {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.85rem;
+      }
+      .meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        font-size: 0.88rem;
+      }
+      thead th {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        background: var(--surface2);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      tbody td {
+        padding: 0.75rem 0.85rem;
+        border-top: 1px solid var(--border);
+        vertical-align: top;
+      }
+      tbody tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .key a {
+        color: var(--accent2);
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .key a:hover {
+        text-decoration: underline;
+      }
+      .summary {
+        max-width: 40rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.12rem 0.45rem;
+        border-radius: 6px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .badge.task {
+        border-color: rgba(52, 211, 153, 0.35);
+        color: var(--ok);
+      }
+      .badge.epic {
+        border-color: rgba(167, 139, 250, 0.45);
+        color: #ddd6fe;
+      }
+      .badge.sub {
+        border-color: rgba(251, 191, 36, 0.35);
+        color: #fcd34d;
+      }
+      .badge.disc {
+        border-color: rgba(34, 211, 238, 0.35);
+        color: var(--accent2);
+      }
+      footer {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+        }
+        .toolbar,
+        .filters {
+          display: none !important;
+        }
+        .stat,
+        table {
+          border-color: #ddd;
+        }
+        .stat .n {
+          color: #111;
+        }
+        thead th {
+          background: #f3f4f6;
+          color: #444;
+        }
+        tbody td {
+          border-color: #eee;
+        }
+        .key a {
+          color: #0369a1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>LAPEX — Work in progress</h1>
+          <p class="subtitle">
+            Live from Jira · Board:
+            <a href="<?= boardUrl ?>">LAPEX #26425</a>
+          </p>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="window.print()">
+            Print / PDF
+          </button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat">
+          <div class="n"><?= issues.length ?></div>
+          <div class="l">Visible</div>
+        </div>
+        <div class="stat">
+          <div class="n"><?= totalRaw ?></div>
+          <div class="l">Total WIP (unfiltered)</div>
+        </div>
+      </section>
+
+      <div class="filters">
+        <? var base = execBase || ''; ?>
+        <? if (base) { ?>
+        <a class="btn <?= !tasksOnly && !hideEpics ? 'primary' : '' ?>" href="<?= base ?>">All</a>
+        <a class="btn <?= tasksOnly ? 'primary' : '' ?>" href="<?= base + (base.indexOf('?')>=0?'&':'?') + 'tasks=1' ?>">Tasks only</a>
+        <a class="btn <?= hideEpics ? 'primary' : '' ?>" href="<?= base + (base.indexOf('?')>=0?'&':'?') + 'hideEpics=1' ?>">Hide epics</a>
+        <a class="btn <?= tasksOnly && hideEpics ? 'primary' : '' ?>" href="<?= base + (base.indexOf('?')>=0?'&':'?') + 'tasks=1&hideEpics=1' ?>">Tasks, hide epics</a>
+        <? } ?>
+      </div>
+
+      <p class="meta">
+        Generated <?= generatedAt ?> · Filters reload the page and re-query Jira
+      </p>
+
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Summary</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Assignee</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <? for (var i = 0; i < issues.length; i++) { var r = issues[i];
+                 var bc = '';
+                 if (r.type === 'Task') bc = 'task';
+                 else if (r.type === 'Epic') bc = 'epic';
+                 else if (r.type === 'Sub-task') bc = 'sub';
+                 else if (r.type === 'Discovery') bc = 'disc';
+            ?>
+            <tr>
+              <td class="key">
+                <a href="https://nubank.atlassian.net/browse/<?= r.key ?>"><?= r.key ?></a>
+              </td>
+              <td class="summary"><?= r.summary ?></td>
+              <td><span class="badge <?= bc ?>"><?= r.type ?></span></td>
+              <td><?= r.status ?></td>
+              <td><?= r.assignee ?></td>
+              <td><?= r.priority ?></td>
+            </tr>
+            <? } ?>
+          </tbody>
+        </table>
+      </div>
+
+      <footer>
+        Served by Google Apps Script. Credentials stay in Script Properties; this page does not expose your API token.
+      </footer>
+    </div>
+  </body>
+</html>
